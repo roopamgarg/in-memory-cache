@@ -1,6 +1,5 @@
 use std::collections::hash_map::RandomState;
 
-use bytes::Bytes;
 use lru::LruCache;
 
 /// Tracks recency and byte capacity per shard.
@@ -13,7 +12,7 @@ pub struct LruState {
 impl LruState {
     pub fn new(max_bytes: usize) -> Self {
         LruState {
-            inner: LruCache::unbounded(),
+            inner: LruCache::unbounded_with_hasher(RandomState::new()),
             current_bytes: 0,
             max_bytes,
         }
