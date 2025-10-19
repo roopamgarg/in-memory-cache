@@ -1,4 +1,4 @@
-use std::hash::BuildHasherDefault;
+use std::hash::{BuildHasher, BuildHasherDefault};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 
@@ -125,7 +125,7 @@ impl Cache {
         let shard = self.shard_for(key);
         let result = shard.get(key);
         match result {
-            Some(ref _) => self.stats.incr_hit(),
+            Some(_) => self.stats.incr_hit(),
             None => self.stats.incr_miss(),
         }
         result
